@@ -1,8 +1,9 @@
 // GET /api/fellows
 export const getFellows = async () => {
   try {
-    const response = await fetch('/api/fellows');
-    if (!response.ok) throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
+    const response = await fetch("/api/fellows");
+    if (!response.ok)
+      throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
     const data = await response.json();
     return { data, error: null };
   } catch (error) {
@@ -10,7 +11,7 @@ export const getFellows = async () => {
   }
 };
 
-/* 
+/*
 The fetch helpers below are copies of the one above. The URL is wrong
 and the config object is missing. Complete them!
 */
@@ -19,8 +20,14 @@ and the config object is missing. Complete them!
 // TODO: Send a POST request to /api/fellows { fellowName } in the body
 export const createFellow = async (fellowName) => {
   try {
-    const response = await fetch('/api/fellows');
-    if (!response.ok) throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
+    const config = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fellowName }), // make sure this matches what the server expects
+    };
+    const response = await fetch("/api/fellows", config);
+    if (!response.ok)
+      throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
     const data = await response.json();
     return { data, error: null };
   } catch (error) {
@@ -32,8 +39,14 @@ export const createFellow = async (fellowName) => {
 // TODO: Send a PATCH request to /api/fellows/:id with { fellowName } in the body
 export const updateFellow = async (id, fellowName) => {
   try {
-    const response = await fetch('/api/fellows');
-    if (!response.ok) throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
+    const config = {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fellowName }), // make sure this matches what the server expects
+    };
+    const response = await fetch("/api/fellows/:id");
+    if (!response.ok)
+      throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
     const data = await response.json();
     return { data, error: null };
   } catch (error) {
@@ -45,8 +58,9 @@ export const updateFellow = async (id, fellowName) => {
 // TODO: Send a DELETE request to /api/fellows/:id
 export const deleteFellow = async (id) => {
   try {
-    const response = await fetch('/api/fellows');
-    if (!response.ok) throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
+    const response = await fetch("/api/fellows");
+    if (!response.ok)
+      throw Error(`Fetch failed. ${response.status} ${response.statusText}`);
     const data = await response.json();
     return { data, error: null };
   } catch (error) {
